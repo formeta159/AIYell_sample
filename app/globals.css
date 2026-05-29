@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f6f2e9;
+  --foreground: #1a1f1b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-sand text-ink antialiased;
+  }
+  /* 제목용 세리프 */
+  h1, h2, h3 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+@layer components {
+  /* 콘텐츠 가로폭 컨테이너 */
+  .container-px {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  /* 기본 버튼 (Primary) */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-moss px-6 py-3
+           text-sm font-semibold text-sand transition hover:bg-moss-500
+           focus:outline-none focus:ring-2 focus:ring-leaf focus:ring-offset-2;
+  }
+  /* 외곽선 버튼 (Secondary) */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-moss/30
+           bg-transparent px-6 py-3 text-sm font-semibold text-moss transition
+           hover:border-moss hover:bg-moss/5;
+  }
+  /* 라벨/태그 칩 */
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full bg-leaf/15 px-3 py-1
+           text-xs font-medium text-moss-600;
+  }
+  /* 카드 공통 */
+  .card {
+    @apply overflow-hidden rounded-2xl bg-white shadow-card transition;
+  }
+  /* 폼 입력 공통 */
+  .input {
+    @apply w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm
+           text-ink placeholder:text-ink/40
+           focus:border-moss focus:outline-none focus:ring-2 focus:ring-leaf/40;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink/80;
+  }
+}
